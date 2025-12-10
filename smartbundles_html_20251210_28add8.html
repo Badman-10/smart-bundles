@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ghana Internet Bundles | MTN, Telecel, AirtelTigo</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <i class="fas fa-wifi"></i>
+                <h1>GhanaDataHub</h1>
+            </div>
+            <nav>
+                <a href="#"><i class="fas fa-home"></i> Home</a>
+                <a href="#"><i class="fas fa-shopping-cart"></i> Orders</a>
+                <a href="#"><i class="fas fa-user"></i> Account</a>
+            </nav>
+        </header>
+
+        <!-- Main Content -->
+        <main>
+            <!-- Provider Selection -->
+            <section class="provider-section">
+                <h2>Select Your Network Provider</h2>
+                <div class="providers">
+                    <div class="provider-card active" data-provider="mtn">
+                        <div class="provider-logo mtn">
+                            <i class="fas fa-signal"></i>
+                        </div>
+                        <h3>MTN</h3>
+                        <p>Ghana's largest network</p>
+                    </div>
+                    <div class="provider-card" data-provider="telecel">
+                        <div class="provider-logo telecel">
+                            <i class="fas fa-bolt"></i>
+                        </div>
+                        <h3>Telecel</h3>
+                        <p>Formerly Vodafone</p>
+                    </div>
+                    <div class="provider-card" data-provider="airteltigo">
+                        <div class="provider-logo airteltigo">
+                            <i class="fas fa-satellite"></i>
+                        </div>
+                        <h3>AirtelTigo</h3>
+                        <p>Fast & reliable</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Bundle Selection -->
+            <section class="bundles-section">
+                <h2>Available Data Bundles</h2>
+                <div class="bundles" id="bundles-container">
+                    <!-- Bundles will be loaded here dynamically -->
+                </div>
+            </section>
+
+            <!-- Purchase Form -->
+            <section class="purchase-form">
+                <h2>Purchase Details</h2>
+                <form id="purchaseForm">
+                    <div class="form-group">
+                        <label for="phoneNumber"><i class="fas fa-phone"></i> Phone Number</label>
+                        <input type="tel" id="phoneNumber" placeholder="e.g., 0241234567" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="selectedBundle"><i class="fas fa-database"></i> Selected Bundle</label>
+                        <input type="text" id="selectedBundle" readonly>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="paymentMethod"><i class="fas fa-credit-card"></i> Payment Method</label>
+                        <select id="paymentMethod" required>
+                            <option value="">Select payment method</option>
+                            <option value="mobile_money">Mobile Money</option>
+                            <option value="card">Credit/Debit Card</option>
+                            <option value="vodafone_cash">Vodafone Cash</option>
+                        </select>
+                    </div>
+                    
+                    <div class="price-summary">
+                        <div class="summary-item">
+                            <span>Bundle Price:</span>
+                            <span id="bundlePrice">GHS 0.00</span>
+                        </div>
+                        <div class="summary-item">
+                            <span>Service Fee:</span>
+                            <span>GHS 0.50</span>
+                        </div>
+                        <div class="summary-item total">
+                            <span>Total:</span>
+                            <span id="totalPrice">GHS 0.00</span>
+                        </div>
+                    </div>
+                    
+                    <button type="submit" class="purchase-btn">
+                        <i class="fas fa-bolt"></i> Buy Now
+                    </button>
+                </form>
+            </section>
+
+            <!-- Recent Purchases -->
+            <section class="recent-purchases">
+                <h2>Recent Purchases</h2>
+                <div class="purchases-list">
+                    <div class="purchase-item">
+                        <div class="purchase-info">
+                            <span class="provider-badge mtn">MTN</span>
+                            <span>2GB for 7 days</span>
+                        </div>
+                        <div class="purchase-details">
+                            <span>024****789</span>
+                            <span>2 min ago</span>
+                        </div>
+                    </div>
+                    <div class="purchase-item">
+                        <div class="purchase-info">
+                            <span class="provider-badge telecel">Telecel</span>
+                            <span>1GB for 30 days</span>
+                        </div>
+                        <div class="purchase-details">
+                            <span>020****321</span>
+                            <span>15 min ago</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Footer -->
+        <footer>
+            <p>© 2024 GhanaDataHub. All rights reserved.</p>
+            <p>Support: support@ghanadatahub.com | 0302-123456</p>
+        </footer>
+    </div>
+
+    <!-- Modal for Success -->
+    <div class="modal" id="successModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-check-circle"></i> Purchase Successful!</h3>
+                <button class="close-modal">&times;</button>
+            </div>
+            <div class="modal-body">
+                <p>Your data bundle has been purchased successfully!</p>
+                <p>A confirmation SMS will be sent to your phone shortly.</p>
+                <div class="purchase-details">
+                    <p><strong>Transaction ID:</strong> <span id="transactionId">TX-789456123</span></p>
+                    <p><strong>Bundle:</strong> <span id="modalBundle">N/A</span></p>
+                    <p><strong>Phone:</strong> <span id="modalPhone">N/A</span></p>
+                    <p><strong>Total Paid:</strong> <span id="modalTotal">GHS 0.00</span></p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn-close">Close</button>
+                <button class="btn-receipt">Download Receipt</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
